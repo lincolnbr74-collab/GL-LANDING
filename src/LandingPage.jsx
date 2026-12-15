@@ -64,40 +64,40 @@ const SCREENS = [
     question:"Qual é o seu principal objetivo agora?",
     hintKey:"hint_objetivo",
     options:[
-      { id:"a", emoji:"↑", label:"Ganhar massa muscular",      sub:"Hipertrofia e definição" },
-      { id:"b", emoji:"↓", label:"Perder gordura",              sub:"Emagrecimento com saúde" },
-      { id:"c", emoji:"⟳", label:"Os dois ao mesmo tempo",      sub:"Recomposição corporal" },
-      { id:"d", emoji:"◎", label:"Melhorar saúde e disposição", sub:"Qualidade de vida geral" },
+      { id:"a", emoji:"💪", label:"Ganhar massa muscular",      sub:"Hipertrofia e definição" },
+      { id:"b", emoji:"🔥", label:"Perder gordura",              sub:"Emagrecimento com saúde" },
+      { id:"c", emoji:"🎯", label:"Os dois ao mesmo tempo",      sub:"Recomposição corporal" },
+      { id:"d", emoji:"❤️", label:"Melhorar saúde e disposição", sub:"Qualidade de vida geral" },
     ],
   },
   { id:"historico", type:"choice", step:2,
     question:"Você já tentou mudar o corpo antes. O que aconteceu?",
     hintKey:"hint_historico",
     options:[
-      { id:"a", emoji:"◷", label:"Comecei mas não mantive",           sub:"A consistência sempre foi o problema" },
-      { id:"b", emoji:"◈", label:"Fiz por meses mas não vi resultado", sub:"Me esforcei bastante e não mudou quase nada" },
-      { id:"c", emoji:"◉", label:"Nunca tive acompanhamento real",     sub:"Sempre fui no achismo ou {sozinho}" },
-      { id:"d", emoji:"◌", label:"Tive resultado, mas voltei ao zero", sub:"Perdi e recuperei mais de uma vez" },
+      { id:"a", emoji:"🕒", label:"Comecei mas não mantive",           sub:"A consistência sempre foi o problema" },
+      { id:"b", emoji:"😕", label:"Fiz por meses mas não vi resultado", sub:"Me esforcei bastante e não mudou quase nada" },
+      { id:"c", emoji:"🧭", label:"Nunca tive acompanhamento real",     sub:"Sempre fui no achismo ou {sozinho}" },
+      { id:"d", emoji:"📉", label:"Tive resultado, mas voltei ao zero", sub:"Perdi e recuperei mais de uma vez" },
     ],
   },
   { id:"rotina", type:"choice", step:3,
     question:"Como é sua rotina hoje?",
     hintKey:"hint_rotina",
     options:[
-      { id:"a", emoji:"◑", label:"Corrida o dia todo",             sub:"Trabalho, família, compromissos. Sobra pouco espaço" },
-      { id:"b", emoji:"◐", label:"Tenho algum tempo livre",         sub:"Consigo organizar 3–4 dias na semana" },
-      { id:"c", emoji:"●", label:"Tenho bastante disponibilidade",  sub:"Posso me dedicar de verdade agora" },
-      { id:"d", emoji:"○", label:"Minha rotina muda toda semana",   sub:"É imprevisível, mas quero tentar" },
+      { id:"a", emoji:"🏃", label:"Corrida o dia todo",             sub:"Trabalho, família, compromissos. Sobra pouco espaço" },
+      { id:"b", emoji:"⏱️", label:"Tenho algum tempo livre",         sub:"Consigo organizar 3–4 dias na semana" },
+      { id:"c", emoji:"🙌", label:"Tenho bastante disponibilidade",  sub:"Posso me dedicar de verdade agora" },
+      { id:"d", emoji:"🔀", label:"Minha rotina muda toda semana",   sub:"É imprevisível, mas quero tentar" },
     ],
   },
   { id:"comprometimento", type:"choice", step:4,
     question:"O que falta pra você não desistir dessa vez?",
     hintKey:"hint_comprometimento",
     options:[
-      { id:"a", emoji:"◆", label:"Um plano que eu entenda e consiga seguir",       sub:"Clareza sobre o que fazer todo dia" },
-      { id:"b", emoji:"◇", label:"Alguém acompanhando de perto",                   sub:"Suporte real quando surgir dúvida" },
-      { id:"c", emoji:"▲", label:"Ver resultado rápido o suficiente pra continuar", sub:"Progresso visível nas primeiras semanas" },
-      { id:"d", emoji:"△", label:"Um método que caiba na minha vida real",         sub:"Sem dieta impossível ou treino de 2h por dia" },
+      { id:"a", emoji:"📋", label:"Um plano que eu entenda e consiga seguir",       sub:"Clareza sobre o que fazer todo dia" },
+      { id:"b", emoji:"👥", label:"Alguém acompanhando de perto",                   sub:"Suporte real quando surgir dúvida" },
+      { id:"c", emoji:"🚀", label:"Ver resultado rápido o suficiente pra continuar", sub:"Progresso visível nas primeiras semanas" },
+      { id:"d", emoji:"🧩", label:"Um método que caiba na minha vida real",         sub:"Sem dieta impossível ou treino de 2h por dia" },
     ],
   },
   // P5 NOVA (pedido do GL): qualifica sem falar preço. Grava em `investimento_mensal`,
@@ -234,7 +234,7 @@ function OptionCard({ opt, index, selected, onClick, copy }) {
       </div>
       <div style={{flex:1,minWidth:0}}>
         <div style={{...TYPE.caption,fontWeight:600,color:C.text,marginBottom:2,fontSize:"clamp(12px,3vw,14px)"}}>{t(opt.label,copy)}</div>
-        <div style={{...TYPE.monoSM,fontSize:"clamp(10px,2.5vw,12px)",color:C.textMuted,lineHeight:1.4}}>{t(opt.sub,copy)}</div>
+        <div style={{...TYPE.monoSM,fontSize:"clamp(11px,2.8vw,12px)",color:C.textSub,lineHeight:1.4}}>{t(opt.sub,copy)}</div>
       </div>
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style={{flexShrink:0,opacity:selected?1:0.25,transition:"opacity 0.18s"}}>
         <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke={selected?C.red:C.textMuted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -334,7 +334,6 @@ export function GenderScreen({ onAnswer }) {
         <div className="anim-o1" style={{display:"flex",gap:SP[12]}}>
           <GenderCard id="f" emoji="👩" label="Mulher"     selected={sel==="f"} onClick={()=>choose("f")} animClass="anim-o1"/>
           <GenderCard id="m" emoji="👨" label="Homem"      selected={sel==="m"} onClick={()=>choose("m")} animClass="anim-o2"/>
-          <GenderCard id="n" emoji="✦"  label="Prefiro não informar" selected={sel==="n"} onClick={()=>choose("n")} animClass="anim-o3"/>
         </div>
       </div>
     </div>
