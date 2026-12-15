@@ -16,6 +16,9 @@ import { C } from "./design";
  */
 const NUMERO = "553384432052";
 
+/** Link do WhatsApp com texto pronto. Todo texto TEM de conter "Vim pelo site" (ver acima). */
+export const linkWhats = (texto) => `https://wa.me/${NUMERO}?text=${encodeURIComponent(texto)}`;
+
 /** Nenhuma pergunta foi respondida ainda: a mensagem não leva objetivo. */
 const TEXTO = "Oi! Vim pelo site e prefiro conversar por aqui.";
 
@@ -23,7 +26,7 @@ const CSS = `
   .gl-whats-link {
     display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:4px 6px;
     min-height:44px; padding:6px 0;
-    font-family:'Inter',sans-serif; font-size:15px; line-height:1.4;
+    font-family:'Inter','Inter Fallback',sans-serif; font-size:15px; line-height:1.4;
     color:${C.textSub}; text-decoration:none; text-align:left;
   }
   .gl-whats-link-acao {
@@ -37,7 +40,7 @@ const CSS = `
 
 export default function MiniChatWhatsApp() {
   return (
-    <a className="gl-whats-link" href={`https://wa.me/${NUMERO}?text=${encodeURIComponent(TEXTO)}`} target="_blank" rel="noopener noreferrer">
+    <a className="gl-whats-link" href={linkWhats(TEXTO)} target="_blank" rel="noopener noreferrer">
       <style>{CSS}</style>
       Prefere conversar?
       <span className="gl-whats-link-acao">

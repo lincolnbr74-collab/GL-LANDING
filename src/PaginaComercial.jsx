@@ -1,4 +1,5 @@
 import { C, TYPE, SP, BR, GLOBAL_CSS, CSS_COMERCIAL } from "./design";
+import Img from "./Img";
 
 /**
  * PÁGINA COMERCIAL — o que a pessoa vê ao clicar no link do Instagram,
@@ -318,7 +319,7 @@ function Hero({ onComecar }) {
           <button className="btn-primary" onClick={onComecar} style={{
             background: C.red, color: "#fff", border: "none", cursor: "pointer",
             borderRadius: BR.full, padding: "18px 34px",
-            fontFamily: "'Inter',sans-serif", fontSize: 17, fontWeight: 600,
+            fontFamily: "'Inter','Inter Fallback',sans-serif", fontSize: 17, fontWeight: 600,
           }}>
             Quero um plano pra mim →
           </button>
@@ -348,8 +349,8 @@ function Hero({ onComecar }) {
           para ~900px de altura no desktop, jogando o botão para fora da tela.
           O corte tira só borda de teto e de chão — cabeça, microfone e joelho
           continuam dentro. */}
-      <div className="anim-sub gl-hero-foto">
-        <img
+      <div className="gl-hero-foto">
+        <Img hero
           src="/prova/gl-palestra.webp"
           alt="Gabriel Lincoln falando com o microfone na mão, em evento"
           width={1100}
@@ -397,16 +398,16 @@ function Prova({ onComecar, pares = PARES, subtitulo }) {
       </p>
 
       <div className="gl-prova-grade" style={{ marginTop: SP[48] }}>
-        {pares.map((p) => (
+        {pares.map((p, idx) => (
           <figure key={p.img} className="gl-prova-card" style={{ margin: 0 }}>
             {/* A foto vive DENTRO de uma caixa de altura fixa, contida e nunca
                 recortada (ver `.gl-foto-caixa` no design.js). É o que alinha os
                 nomes dos quatro cards na mesma linha sem cortar prova nenhuma. */}
             <div className="gl-foto-caixa">
-              <img
+              <Img
                 src={p.img}
                 alt={`Antes e depois de ${p.nome}`}
-                loading="lazy"
+                priority={idx === 0}
               />
             </div>
             <figcaption style={{ marginTop: SP[16] }}>
@@ -440,11 +441,10 @@ function Prova({ onComecar, pares = PARES, subtitulo }) {
                     style={p.angulos.length === 1 ? { gridTemplateColumns: "minmax(0, 1fr)" } : undefined}
                   >
                     {p.angulos.map((a) => (
-                      <img
+                      <Img
                         key={a.img}
                         src={a.img}
                         alt={a.alt}
-                        loading="lazy"
                         style={{
                           // Sem proporção forçada: mesmo em miniatura, um antes
                           // e depois cortado ao meio deixa de ser comparação.
@@ -470,7 +470,7 @@ function Prova({ onComecar, pares = PARES, subtitulo }) {
         <button className="btn-primary" onClick={onComecar} style={{
           background: C.red, color: "#fff", border: "none", cursor: "pointer",
           borderRadius: BR.full, padding: "16px 30px",
-          fontFamily: "'Inter',sans-serif", fontSize: 16, fontWeight: 600,
+          fontFamily: "'Inter','Inter Fallback',sans-serif", fontSize: 16, fontWeight: 600,
         }}>
           Quero começar assim também →
         </button>
@@ -655,10 +655,9 @@ function Metodo() {
               claro da página, e por isso mesmo prende o olho na dobra em que a
               pessoa decide se vale continuar lendo. */}
           <div style={{ position: "relative", marginTop: SP[32], borderRadius: BR.lg, overflow: "hidden", border: `1px solid ${C.border}` }}>
-            <img
+            <Img priority
               src="/prova/gl-notebook.webp"
               alt="Gabriel Lincoln com o notebook na mão, onde acompanha os alunos"
-              loading="lazy"
               width={1100}
               height={1375}
               style={{
@@ -763,7 +762,7 @@ function Metodo() {
               </span>
               <div>
                 <strong style={{
-                  display: "block", color: C.text, fontFamily: "'Inter',sans-serif",
+                  display: "block", color: C.text, fontFamily: "'Inter','Inter Fallback',sans-serif",
                   ...TYPE.cardTitle,
                 }}>
                   {p.titulo}
@@ -793,7 +792,7 @@ function Metodo() {
                     />
                     <div>
                       <strong style={{
-                        display: "block", color: C.text, fontFamily: "'Inter',sans-serif",
+                        display: "block", color: C.text, fontFamily: "'Inter','Inter Fallback',sans-serif",
                         fontSize: 15, fontWeight: 600, lineHeight: 1.3,
                       }}>
                         {p.credencial.nome}
@@ -824,7 +823,14 @@ function Metodo() {
    microfone faz o trabalho de autoridade sem uma linha de autoelogio —
    ninguém entrega microfone para quem só vende treino e dieta.
 ───────────────────────────────────────── */
-function Quem() {
+/** Bio "Quem vai te acompanhar", por público (`f` mulher, `m` homem, `n` neutro). */
+const FRASE_DISCIPLINA = {
+  f: "Você não precisa ser a mais disciplinada do mundo. Precisa ser comprometida com o seu próprio processo.",
+  m: "Você não precisa ser o mais disciplinado do mundo. Precisa ser comprometido com o seu próprio processo.",
+  n: "Você não precisa da maior disciplina do mundo. Precisa de compromisso com o seu próprio processo.",
+};
+
+function Quem({ publico }) {
   return (
     <section style={{ background: C.surface, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}` }}>
       <div className="gl-quem" style={{ maxWidth: 1180, margin: "0 auto", padding: `${SP[64]}px ${SP[24]}px` }}>
@@ -832,10 +838,9 @@ function Quem() {
             ver o comentário na dobra 1). É a foto mais próxima do conjunto:
             olhando na câmera, em academia real, sem palco. É o rosto certo para
             a seção em que ele se apresenta e conta do que teve medo. */}
-        <img
+        <Img priority
           src="/prova/gl-frente.webp"
           alt="Gabriel Lincoln, treinador responsável pela consultoria"
-          loading="lazy"
           style={{
             width: "100%", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "center 30%",
             display: "block", borderRadius: BR.lg, border: `1px solid ${C.border}`,
@@ -897,8 +902,7 @@ function Quem() {
           <p style={{ ...TYPE.bodyRead, color: C.textRead, marginTop: SP[16] }}>
             É por isso que aqui você não precisa se encaixar em nada. Nem em dieta
             impossível, nem em rotina de atleta, nem num padrão que outra pessoa
-            inventou. Você não precisa ser a mais disciplinada do mundo. Precisa
-            ser comprometida com o seu próprio processo.
+            inventou. {FRASE_DISCIPLINA[publico] ?? FRASE_DISCIPLINA.n}
           </p>
           <p style={{ ...TYPE.bodyRead, color: C.text, marginTop: SP[16], fontWeight: 500 }}>
             O meu trabalho é ficar do seu lado enquanto isso acontece.
@@ -937,7 +941,7 @@ function Entrada({ onComecar }) {
         <button className="btn-primary" onClick={onComecar} style={{
           background: C.red, color: "#fff", border: "none", cursor: "pointer",
           borderRadius: BR.full, padding: "18px 38px",
-          fontFamily: "'Inter',sans-serif", fontSize: 17, fontWeight: 600,
+          fontFamily: "'Inter','Inter Fallback',sans-serif", fontSize: 17, fontWeight: 600,
         }}>
           Começar as perguntas →
         </button>
@@ -1000,7 +1004,7 @@ export default function PaginaComercial({ onComecar, publico = null }) {
       {pares.length > 0 && <Prova onComecar={onComecar} pares={pares} subtitulo={subtitulo} />}
       <Dores />
       <Metodo />
-      <Quem />
+      <Quem publico={publico} />
       <Entrada onComecar={onComecar} />
     </div>
   );

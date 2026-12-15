@@ -26,12 +26,12 @@ const C = {
   border:"#1E1E1E", borderHover:"#333333",
 };
 const TYPE = {
-  displayXL: { fontFamily:"'Anton',sans-serif", fontSize:"clamp(40px,9vw,72px)", lineHeight:1.0, fontWeight:400, textTransform:"uppercase", letterSpacing:"-0.5px" },
-  displayLG: { fontFamily:"'Anton',sans-serif", fontSize:"clamp(28px,6vw,48px)", lineHeight:1.0, fontWeight:400, textTransform:"uppercase", letterSpacing:"-0.3px" },
-  displayMD: { fontFamily:"'Anton',sans-serif", fontSize:"clamp(20px,4vw,36px)", lineHeight:1.1, fontWeight:400, textTransform:"uppercase" },
-  body:      { fontFamily:"'Inter',sans-serif", fontSize:"clamp(14px,3.5vw,16px)", lineHeight:1.6, fontWeight:400 },
-  caption:   { fontFamily:"'Inter',sans-serif", fontSize:"clamp(13px,3vw,14px)", lineHeight:1.5, fontWeight:400 },
-  monoSM:    { fontFamily:"'JetBrains Mono',monospace", fontSize:"clamp(10px,2.5vw,13px)", lineHeight:1.4, fontWeight:400 },
+  displayXL: { fontFamily:"'Anton','Anton Fallback',sans-serif", fontSize:"clamp(40px,9vw,72px)", lineHeight:1.0, fontWeight:400, textTransform:"uppercase", letterSpacing:"-0.5px" },
+  displayLG: { fontFamily:"'Anton','Anton Fallback',sans-serif", fontSize:"clamp(28px,6vw,48px)", lineHeight:1.0, fontWeight:400, textTransform:"uppercase", letterSpacing:"-0.3px" },
+  displayMD: { fontFamily:"'Anton','Anton Fallback',sans-serif", fontSize:"clamp(20px,4vw,36px)", lineHeight:1.1, fontWeight:400, textTransform:"uppercase" },
+  body:      { fontFamily:"'Inter','Inter Fallback',sans-serif", fontSize:"clamp(14px,3.5vw,16px)", lineHeight:1.6, fontWeight:400 },
+  caption:   { fontFamily:"'Inter','Inter Fallback',sans-serif", fontSize:"clamp(13px,3vw,14px)", lineHeight:1.5, fontWeight:400 },
+  monoSM:    { fontFamily:"'JetBrains Mono','JetBrains Mono Fallback',monospace", fontSize:"clamp(10px,2.5vw,13px)", lineHeight:1.4, fontWeight:400 },
 
   /* ─── TRÊS TOKENS NOVOS (06/08), da queixa do GL: "não tá legal a
      tipografia, pequena, pouco visual".
@@ -49,18 +49,18 @@ const TYPE = {
      existentes mudaria uma página que ninguém pediu para mudar. */
 
   /* Subtítulo de dobra — a frase logo abaixo do título grande. */
-  lead:      { fontFamily:"'Inter',sans-serif", fontSize:"clamp(17px,4.5vw,21px)", lineHeight:1.55, fontWeight:400 },
+  lead:      { fontFamily:"'Inter','Inter Fallback',sans-serif", fontSize:"clamp(17px,4.5vw,21px)", lineHeight:1.55, fontWeight:400 },
   /* Corpo de LEITURA longa (história de aluna, texto do GL). */
-  bodyRead:  { fontFamily:"'Inter',sans-serif", fontSize:"clamp(16px,4vw,19px)", lineHeight:1.7, fontWeight:400 },
+  bodyRead:  { fontFamily:"'Inter','Inter Fallback',sans-serif", fontSize:"clamp(16px,4vw,19px)", lineHeight:1.7, fontWeight:400 },
   /* Título dentro de card. Inter, não Anton: Anton é caixa-alta e gritaria
      em quatro cards seguidos. O salto vem do TAMANHO e do peso. */
-  cardTitle: { fontFamily:"'Inter',sans-serif", fontSize:"clamp(19px,5vw,25px)", lineHeight:1.25, fontWeight:600, letterSpacing:"-0.2px" },
+  cardTitle: { fontFamily:"'Inter','Inter Fallback',sans-serif", fontSize:"clamp(19px,5vw,25px)", lineHeight:1.25, fontWeight:600, letterSpacing:"-0.2px" },
 };
 const SP = { 8:8,12:12,16:16,24:24,32:32,48:48,64:64,80:80 };
 const BR = { sm:6, md:12, lg:16, xl:24, full:999 };
 
 const GLOBAL_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  /* As fontes (Anton, Inter, JetBrains Mono) são declaradas em public/index.html. */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { font-size: 16px; }
   html, body, #root {
@@ -162,6 +162,11 @@ export const CSS_COMERCIAL = `
 
      5/4 e não 4/3: é a razão que fica no meio das quatro fotos, então a sobra
      se divide em vez de castigar sempre a mesma. */
+  /* Entrada das fotos: a prévia borrada fica no fundo do proprio img; quando o
+     onload dispara a foto entra por cima, saindo do borrado para o nítido. Sem crase neste comentario. */
+  .gl-img-espera { color: transparent; }
+  .gl-img-pronta { animation: glImgIn 0.45s ease-out both; }
+  @keyframes glImgIn { from { filter: blur(12px); } to { filter: blur(0); } }
   .gl-foto-caixa {
     aspect-ratio: 5 / 4;
     background: #111111;

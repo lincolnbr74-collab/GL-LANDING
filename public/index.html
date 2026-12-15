@@ -40,6 +40,35 @@
     />
     <meta name="twitter:image" content="/prova/og.jpg" />
 
+    <!--
+      FONTES HOSPEDADAS AQUI (antes vinham do Google via @import dentro do JS, o
+      que só começava a baixar depois de o React montar: a primeira tela abria
+      em fonte do sistema e trocava). Agora: arquivo no mesmo domínio, preload da
+      fonte de títulos e @font-face declarado no HTML, antes de qualquer JS.
+      As fontes "Fallback" imitam as métricas da fonte da marca com fontes que o
+      aparelho já tem (size-adjust + overrides), para o texto não pular quando a
+      fonte chega. Os valores são aproximados: medidos a olho, não em arquivo.
+    -->
+    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family:'Anton'; font-style:normal; font-weight:400; font-display:swap;
+        src:url(/fonts/anton-latin.woff2) format('woff2');
+        unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:'Inter'; font-style:normal; font-weight:400 700; font-display:swap;
+        src:url(/fonts/inter-latin.woff2) format('woff2');
+        unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:400 500; font-display:swap;
+        src:url(/fonts/jetbrains-mono-latin.woff2) format('woff2');
+        unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+      @font-face { font-family:'Anton Fallback'; src:local('Impact'), local('Haettenschweiler'), local('Arial Narrow Bold');
+        size-adjust:95%; ascent-override:117%; descent-override:33%; line-gap-override:0%; }
+      @font-face { font-family:'Inter Fallback'; src:local('Arial'), local('Helvetica Neue'), local('Helvetica');
+        size-adjust:107%; ascent-override:90%; descent-override:22.5%; line-gap-override:0%; }
+      @font-face { font-family:'JetBrains Mono Fallback'; src:local('Courier New'), local('Menlo'), local('Courier');
+        size-adjust:100%; ascent-override:102%; descent-override:30%; line-gap-override:0%; }
+    </style>
+
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { background: #0A0A0A; }

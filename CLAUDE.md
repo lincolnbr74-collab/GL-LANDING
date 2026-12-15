@@ -203,6 +203,20 @@ identifica a mulher em qualquer busca.
   embaixo do formulário de contato ("não faz sentido colocar o número depois que a pessoa
   respondeu tudo"). A mensagem leva "Vim pelo site", que o GL SYSTEM usa para criar o lead
   no CRM (`lib/zapiWebhook.ts`): não troque a frase sem trocar lá
+- **Exceção decidida pelo GL em 15/12/2026 (tela final do quiz, só lead QUENTE):** depois do
+  envio do contato, quem sai com temperatura "quente" vê o botão verde "Falar com o GL agora"
+  (WhatsApp). A mensagem leva "Vim pelo site" (o CRM depende da frase) e o primeiro nome. Morno e
+  frio vão para o Instagram. Isto NÃO reabre o link embaixo do formulário, que segue reprovado.
+- **Mudanças do quiz em 15/12/2026 (pedido do GL):** a intro "Antes de começar" saiu (o link
+  "Prefere conversar?" foi para a P1, com o subtítulo "São 7 perguntas rápidas. Toque na
+  resposta."); perguntas de escolha avançam sozinhas em 450 ms; sem "(a)" (texto por gênero em
+  `COPY`/`t()` no `LandingPage.jsx`, bio em `FRASE_DISCIPLINA`); a antiga P5 ("Como você
+  aprende") virou a pergunta de investimento mensal, gravada na chave NOVA `investimento_mensal`
+  (`perfil_investimento`, a P6, não mudou de chave nem de letras; `perfil_suporte` sai vazio).
+  A planilha recebe também `temperatura=quente|morno|frio` (calculada aqui, separada da do
+  `importLeads.ts`): falta criar a coluna "Temperatura" no Apps Script. Fontes hospedadas em
+  `public/fonts/` e declaradas no `public/index.html`; fotos passam por `src/Img.jsx` (tamanho,
+  prévia borrada em `src/imgInfo.js`, que precisa de entrada nova a cada foto nova).
 - **Nenhum rosto identificável** em foto de aluna
 - **O Léo saiu inteiro** — foto e texto. Troféu e palco diziam "isto é para
   atleta" no meio da seção que existe para acolher quem nunca manteve rotina
